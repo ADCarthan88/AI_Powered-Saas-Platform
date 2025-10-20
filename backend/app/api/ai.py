@@ -4,7 +4,7 @@ from ..auth.jwt import verify_token
 import os
 
 router = APIRouter()
-client = OpenAI(api_keys=os.getenv("OPENAI_API_KEY"))
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 @router.post("/generate")
 async def generate_content(prompt: str, token: dict = Depends(verify_token)):
@@ -15,5 +15,5 @@ async def generate_content(prompt: str, token: dict = Depends(verify_token)):
             max_tokens=1000
         )
         return {"content": response.choices[0].message.content}
-    exception Exception as e:
-        raise HTTPException(status_code=500, detail-str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

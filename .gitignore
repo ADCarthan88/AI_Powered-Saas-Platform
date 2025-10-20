@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
+.next/
+dist/
+build/
+*.log
+.DS_Store
+.vscode/
+.idea/
+terraform.tfstate
+terraform.tfstate.backup
+.terraform/
+*.tfvars

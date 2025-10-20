@@ -1,0 +1,19 @@
+security:
+  jwt:
+    secret_key: ${JWT_SECRET_KEY}
+    algorithm: HS256
+    expire_minutes: 30
+  
+  cors:
+    allowed_origins:
+      - "https://yourdomain.com"
+      - "http://localhost:3000"
+    allow_credentials: true
+  
+  rate_limiting:
+    requests_per_minute: 100
+    burst_size: 20
+  
+  encryption:
+    algorithm: "AES-256-GCM"
+    key_rotation_days: 90
